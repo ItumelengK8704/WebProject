@@ -1,4 +1,4 @@
-Feature: Register a New User and Verify Admin Role
+Feature: Login as Admin Role
 
   Scenario Outline:  Login to Ndosi Automation as an Admin
     Given I am on the home page
@@ -9,6 +9,6 @@ Feature: Register a New User and Verify Admin Role
     Then I should be logged in as an admin
 
     Examples:
-      | username                | password  |
+      | username                | password |
       | ituselenium@ndosi.co.za | @1234567# |
 
