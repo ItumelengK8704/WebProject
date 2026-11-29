@@ -27,13 +27,13 @@ public class Steps {
         driver.findElement(By.xpath("//button[contains(.,'Login')]")).click();
 
     }
-    @And("I enter the admin username (.*)$")
-    public void i_enter_the_admin_username (String username) {
+    @And("I enter the username (.*)$")
+    public void i_enter_the_username (String username) {
         driver.findElement(By.id("login-email")).sendKeys(username);
 
     }
-    @And("I enter the admin password (.*)$")
-    public void i_enter_the_admin_password(String password) {
+    @And("I enter the password (.*)$")
+    public void i_enter_the_password(String password) {
         driver.findElement(By.id("login-password")).sendKeys(password);
 
     }
