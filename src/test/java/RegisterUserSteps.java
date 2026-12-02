@@ -24,44 +24,44 @@ public class RegisterUserSteps {
 
     @Given("i click on the login button")
     public void i_click_on_the_login_button() {
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        //WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         driver.findElement(By.xpath("//button[contains(.,'Login')]")).click();
     }
 
     @Given("i click on sign up here link")
     public void i_click_on_sign_up_here_link() {
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+       // WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
        driver.findElement(By.id("signup-toggle")).click();
     }
 
     @Given("i enter the first name (.*)$")
     public void i_enter_the_first_name_first_name(String firstname) {
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+      //  WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         driver.findElement(By.id("register-firstName")).sendKeys(firstname);
 
     }
 
     @Given("i enter the last name (.*)$")
     public void i_enter_the_last_name_last_name(String lastname) {
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+       // WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         driver.findElement(By.id("register-lastName")).sendKeys(lastname);
     }
 
     @Given("i enter the email (.*)$")
     public void i_enter_the_email_email(String email) {
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        //WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         driver.findElement(By.id("register-email")).sendKeys(email);
     }
 
     @Given("i enter the password (.*)$")
     public void i_enter_the_password(String password) {
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+       // WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
        driver.findElement(By.id("register-password")).sendKeys(password);
     }
 
     @Given("i enter the confirm password (.*)$")
     public void i_enter_the_confirm_password(String ConfirmPassword) {
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+       // WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
      driver.findElement(By.id("register-confirmPassword")).sendKeys(ConfirmPassword);
     }
 
