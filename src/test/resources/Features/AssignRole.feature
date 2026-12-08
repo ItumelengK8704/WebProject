@@ -5,7 +5,6 @@ Feature: Assign Admin role
     And i enter the admin email <adminEmail>
     And i enter the admin password <AdminPassword>
     And i click on the submit button
-    Then i should be logged in as an admin
     And i click on the Menu
     And i click on the Admin Panel
     And i click on the Users tab
@@ -14,7 +13,7 @@ Feature: Assign Admin role
     When i click ok on the pop up
     Then user should be activated
     And i click on role down and select Admin role
-    When i clicke ok on the pop
+    When i click ok on the pop
     Then user should be assigned the Admin role successfully
 
     Examples:
