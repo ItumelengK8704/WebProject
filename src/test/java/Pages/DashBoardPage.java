@@ -13,28 +13,19 @@ import java.time.Duration;
 public class DashBoardPage extends BasePage {
 
     public DashBoardPage(WebDriver driver) {
-
         super(driver);
         PageFactory.initElements(driver, this);
     }
 
     // Locators
-    @FindBy(xpath = "//button[span[text()='Menu']]")
+
+    @FindBy(xpath = "//span[text()='Menu']")
     private WebElement menuButton;
+
     @FindBy(xpath = "//span[text()='Admin Panel']")
     private WebElement adminPanel;
 
-
-    // Page methods
-
-    public void verifyLoginSuccess() {
-
-        WebDriverWait wait = new WebDriverWait(
-                driver, Duration.ofSeconds(15));
-
-        wait.until(
-                ExpectedConditions.visibilityOf(adminPanel));
-    }
+    // Actions
 
     public void clickMenu() {
         click(menuButton);
@@ -42,5 +33,16 @@ public class DashBoardPage extends BasePage {
 
     public void clickAdminPanel() {
         click(adminPanel);
+    }
+
+    // Verify login success
+
+    public void verifyLoginSuccess() {
+
+        WebDriverWait wait = new WebDriverWait(
+                driver, Duration.ofSeconds(15));
+
+        wait.until(
+                ExpectedConditions.visibilityOf(menuButton));
     }
 }

@@ -63,9 +63,10 @@ public class RegisterUserSteps extends Base {
 
     @Given("i enter a the email")
     public void i_enter_a_the_email() {
-        registeredEmail = email;
-        email = testData.generateEmail(firstName, lastName);
 
+
+        email = testData.generateEmail(firstName, lastName);
+        registeredEmail = email;
         registerPage.enterEmail(email);
     }
 

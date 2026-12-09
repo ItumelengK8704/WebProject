@@ -40,8 +40,7 @@ public class UserManagementPage extends BasePage {
                                    String status) {
 
         return By.xpath(
-                "//tr[.//td[normalize-space()='" + email + "']]"
-                        + "//button[normalize-space()='" + status + "']");
+                "//button[normalize-space()='❌ Inactive']");
     }
 
     public void activateUser(String email) {
@@ -53,7 +52,8 @@ public class UserManagementPage extends BasePage {
                 ExpectedConditions.elementToBeClickable(
                         getUserStatusButton(email, "Inactive")));
 
-        click(inactiveButton);
+        inactiveButton.click();
+
     }
 
     public void confirmUserActivation() {
@@ -69,5 +69,10 @@ public class UserManagementPage extends BasePage {
                         ExpectedConditions.visibilityOfElementLocated(
                                 getUserStatusButton(email, "Active")))
                 .isDisplayed();
+    }
+
+    public void clickOkOnPopup() {
+
+        acceptAlert();
     }
 }

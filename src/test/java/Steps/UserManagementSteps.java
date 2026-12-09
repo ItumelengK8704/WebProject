@@ -42,9 +42,14 @@ public class UserManagementSteps extends Base {
 
         String email = RegisterUserSteps.getRegisteredEmail();
 
-        userManagementPage.searchUserByEmail(email);
+        System.out.println("Searching for registered user: " + email);
 
-        System.out.println("Searching for user: " + email);
+        if (email == null || email.isBlank()) {
+            throw new IllegalStateException(
+                    "Registered email was not stored successfully");
+        }
+
+        userManagementPage.searchUserByEmail(email);
     }
 
     @When("I click the inactive button to activate the user")
