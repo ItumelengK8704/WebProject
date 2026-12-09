@@ -1,49 +1,76 @@
+
 package Steps;
 
 import Utils.BrowserFactory;
-import io.cucumber.java.AfterStep;
+import Utils.ConfigReader;
+
+import io.cucumber.java.Before;
+import io.cucumber.java.After;
 import io.cucumber.java.Scenario;
-import org.junit.After;
-import org.junit.Before;
-import org.openqa.selenium.OutputType;
-import org.openqa.selenium.TakesScreenshot;
+
 import org.openqa.selenium.WebDriver;
-
-import static Utils.BrowserFactory.startBrowser;
-
+import org.openqa.selenium.TakesScreenshot;
+import org.openqa.selenium.OutputType;
 
 public class Hooks {
 
-    private static  WebDriver DRIVER;
+    private static WebDriver driver;
 
     @Before
-    public void openBrowser(){
-        BrowserFactory browserFactory = new BrowserFactory();
-        DRIVER = startBrowser("chrome", "https://ndosisimplifiedautomation.vercel.app/");
+    public void setUp() {
+
+        driver = BrowserFactory.startBrowser(
+                ConfigReader.get("browser"),
+                ConfigReader.get("baseUrl")
+        );
+
+        System.out.println(
+                "WebDriver initialized successfully");
     }
 
-    static WebDriver getDriver() {
-       WebDriver driver = DRIVER;
-       if (driver == null) {
-           throw new IllegalStateException("WebDriver has not been initialized.");
-       }
-       return driver;
+    public static WebDriver getDriver() {
+
+        if (driver == null) {
+
+            throw new IllegalStateException(
+                    "WebDriver has not been initialized.");
+        }
+
+        return driver;
     }
 
     @After
-    public void closeBrowser() {
-        WebDriver driver = DRIVER;
+    public void tearDown(Scenario scenario) {
+
         if (driver != null) {
-            driver.quit();
-        }
-    }
 
-    @AfterStep
-    public void addScreenShot(Scenario scenario) {
+            try {
 
-        if (scenario.isFailed()) {
-            byte[] screenshot = ((TakesScreenshot)getDriver()).getScreenshotAs(OutputType.BYTES);
-            scenario.attach(screenshot, "image/png", "image");
+                if (scenario.isFailed()) {
+
+                    byte[] screenshot =
+                            ((TakesScreenshot) driver)
+                                    .getScreenshotAs(
+                                            OutputType.BYTES);
+
+                    scenario.attach(
+                            screenshot,
+                            "image/png",
+                            "Failed Scenario"
+                    );
+                }
+
+            } finally {
+
+                try {
+
+                    driver.quit();
+
+                } finally {
+
+                    driver = null;
+                }
+            }
         }
     }
 }

@@ -1,37 +1,89 @@
+
 package Pages;
 
+import org.openqa.selenium.Alert;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-
+import org.openqa.selenium.support.ui.Select;
 import java.time.Duration;
-
-import static org.openqa.selenium.support.ui.ExpectedConditions.elementToBeClickable;
-import static org.openqa.selenium.support.ui.ExpectedConditions.visibilityOf;
 
 public class BasePage {
 
     protected WebDriver driver;
-    private final WebDriverWait wait;
 
-    protected BasePage(WebDriver driver) {
+    public BasePage(WebDriver driver) {
+
         this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(15));
     }
 
-    protected  void click(WebElement element){
+    public void verifyAlertContains(String expectedText) {
 
-        wait.until(elementToBeClickable(element)).click();
+        WebDriverWait wait =
+                new WebDriverWait(
+                        driver, Duration.ofSeconds(10));
+
+        Alert alert = wait.until(
+                ExpectedConditions.alertIsPresent());
+
+        String alertText = alert.getText();
+
+        if (!alertText.contains(expectedText)) {
+
+            throw new AssertionError(
+                    "Expected alert text: " + expectedText
+                            + " but found: " + alertText);
+        }
+
+        alert.accept();
     }
 
-    protected void enterText(WebElement element, String text){
-       WebElement visibleElement = wait.until(visibilityOf(element));
-       visibleElement.clear();
-       visibleElement.sendKeys(text);
+    protected void click(WebElement element) {
+
+        WebDriverWait wait =
+                new WebDriverWait(
+                        driver, Duration.ofSeconds(10));
+
+        wait.until(
+                ExpectedConditions.elementToBeClickable(element)
+        ).click();
     }
 
-    protected void verifyElementIsDisplayed(WebElement element){
-       WebElement verifyElement =  wait.until(visibilityOf(element));
-        element.isDisplayed();
+    protected void enterText(WebElement element, String text) {
+
+        WebDriverWait wait =
+                new WebDriverWait(
+                        driver, Duration.ofSeconds(10));
+
+        wait.until(
+                ExpectedConditions.visibilityOf(element));
+
+        element.clear();
+
+        element.sendKeys(text);
     }
+
+    protected void selectByVisibleText(
+            WebElement element, String value) {
+
+        WebDriverWait wait = new WebDriverWait(
+                driver, Duration.ofSeconds(15));
+
+        wait.until(
+                ExpectedConditions.elementToBeClickable(element));
+
+        wait.until(d -> new Select(element)
+                .getOptions()
+                .stream()
+                .anyMatch(option ->
+                        option.getText().trim().equals(value)
+                                && option.isEnabled()));
+
+        Select select = new Select(element);
+
+        select.selectByVisibleText(value);
+    }
+
+
 }

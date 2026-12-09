@@ -3,19 +3,30 @@ package Pages;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
-public class RegisterPage {
+import java.time.Duration;
 
-    WebDriver driver;
+public class RegisterPage extends BasePage {
 
     public RegisterPage(WebDriver driver) {
-        this.driver = driver;
+        super(driver);
+        PageFactory.initElements(driver, this);
     }
 
-    @FindBy(id = "register-first-name")
+    @FindBy(xpath = "//span[text()='Login']")
+    WebElement loginButton;
+
+    @FindBy(id = "signup-toggle")
+    WebElement signUpLink;
+
+    @FindBy(id = "register-firstName")
     WebElement firstNameField;
 
-    @FindBy(id = "register-last-name")
+    @FindBy(id = "register-lastName")
     WebElement lastNameField;
 
     @FindBy(id = "register-email")
@@ -24,26 +35,57 @@ public class RegisterPage {
     @FindBy(id = "register-password")
     WebElement passwordField;
 
+    @FindBy(id = "register-confirmPassword")
+    WebElement confirmPasswordField;
+
+    @FindBy(xpath = "//select[@id='register-group']")
+    WebElement groupDropdown;
+
     @FindBy(id = "register-submit")
-    WebElement submitButton;
+    WebElement createAccountButton;
+
+
+
+    public void clickLoginButton() {
+        click(loginButton);
+    }
+
+    public void clickSignUpLink() {
+        click(signUpLink);
+    }
 
     public void enterFirstName(String firstName) {
-        firstNameField.sendKeys(firstName);
+        enterText(firstNameField, firstName);
     }
 
     public void enterLastName(String lastName) {
-        lastNameField.sendKeys(lastName);
+        enterText(lastNameField, lastName);
     }
 
     public void enterEmail(String email) {
-        emailField.sendKeys(email);
+        enterText(emailField, email);
     }
 
     public void enterPassword(String password) {
-        passwordField.sendKeys(password);
+        enterText(passwordField, password);
     }
 
-    public void clickSubmit() {
-        submitButton.click();
+    public void enterConfirmPassword(String confirmPassword) {
+        enterText(confirmPasswordField, confirmPassword);
+    }
+
+
+    public void selectGroup(String groupName) {
+
+        selectByVisibleText(groupDropdown, groupName);
+    }
+
+
+    public void clickCreateAccountButton() {
+        click(createAccountButton);
+    }
+
+    public void verifyRegistrationSuccess() {
+        verifyAlertContains("successfully");
     }
 }

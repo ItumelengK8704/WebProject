@@ -1,16 +1,32 @@
+
 package TestData;
 
 import com.github.javafaker.Faker;
+import java.util.UUID;
 
 public class GenerateTestData {
 
-    Faker faker = new Faker();
+    private final Faker faker = new Faker();
 
+    public String generateFirstName() {
 
-    String firstName = faker.name().firstName();
-    String lastName = faker.name().lastName();
-    String email = firstName+lastName+"@gmail.com";
+        return faker.name().firstName();
+    }
 
+    public String generateLastName() {
 
+        return faker.name().lastName();
+    }
 
+    public String generateEmail(String firstName, String lastName) {
+
+        return (firstName + "." + lastName)
+                .toLowerCase(java.util.Locale.ROOT)
+                + "@example.com";
+    }
+
+    public String generatePassword() {
+
+        return "Aa@9" + faker.internet().password(8, 12);
+    }
 }
