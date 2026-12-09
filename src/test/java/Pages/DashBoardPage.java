@@ -19,7 +19,8 @@ public class DashBoardPage extends BasePage {
     }
 
     // Locators
-
+    @FindBy(xpath = "//button[span[text()='Menu']]")
+    private WebElement menuButton;
     @FindBy(xpath = "//span[text()='Admin Panel']")
     private WebElement adminPanel;
 
@@ -33,5 +34,13 @@ public class DashBoardPage extends BasePage {
 
         wait.until(
                 ExpectedConditions.visibilityOf(adminPanel));
+    }
+
+    public void clickMenu() {
+        click(menuButton);
+    }
+
+    public void clickAdminPanel() {
+        click(adminPanel);
     }
 }

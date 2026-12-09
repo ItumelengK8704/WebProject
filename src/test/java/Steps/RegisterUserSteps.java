@@ -21,6 +21,7 @@ public class RegisterUserSteps extends Base {
     private String lastName;
     private String email;
     private String password;
+    private static String registeredEmail;
 
     @Given("I am on the home page")
     public void i_am_on_the_home_page() {
@@ -62,7 +63,7 @@ public class RegisterUserSteps extends Base {
 
     @Given("i enter a the email")
     public void i_enter_a_the_email() {
-
+        registeredEmail = email;
         email = testData.generateEmail(firstName, lastName);
 
         registerPage.enterEmail(email);
@@ -108,5 +109,8 @@ public class RegisterUserSteps extends Base {
     public void i_click_on_the_login_here_link() {
 
         registerPage.clickLoginHereLink();
+    }
+    public static String getRegisteredEmail() {
+        return registeredEmail;
     }
 }

@@ -15,8 +15,16 @@ Feature: Register a new user and assign Admin role
     Then I should be registered successfully
 
     #Reuse existing admin login
-   # When I click on the Login Here link
     And I enter the admin username
     And I enter the admin password
     When I click on the submit button
     Then I should be logged in successfully
+
+    # Activate the generated user
+    When I click on the Menu
+    And  I click on the Admin Panel
+    And  I click on the Users tab
+    And  I search for the newly registered user by email
+    And  I click the inactive button to activate the user
+    And  I click OK on the pop up
+    Then The user should be activated
