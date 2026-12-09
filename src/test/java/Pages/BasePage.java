@@ -8,6 +8,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.openqa.selenium.support.ui.Select;
 import java.time.Duration;
+import org.openqa.selenium.Keys;
 
 public class BasePage {
 
@@ -38,6 +39,20 @@ public class BasePage {
 
         alert.accept();
     }
+    protected String acceptAlert() {
+
+        WebDriverWait wait = new WebDriverWait(
+                driver, Duration.ofSeconds(15));
+
+        Alert alert = wait.until(
+                ExpectedConditions.alertIsPresent());
+
+        String alertMessage = alert.getText();
+
+        alert.accept();
+
+        return alertMessage;
+    }
 
     protected void click(WebElement element) {
 
@@ -50,19 +65,25 @@ public class BasePage {
         ).click();
     }
 
+
     protected void enterText(WebElement element, String text) {
 
-        WebDriverWait wait =
-                new WebDriverWait(
-                        driver, Duration.ofSeconds(10));
+        WebDriverWait wait = new WebDriverWait(
+                driver, Duration.ofSeconds(15));
 
-        wait.until(
-                ExpectedConditions.visibilityOf(element));
+        wait.until(ExpectedConditions.elementToBeClickable(element));
 
-        element.clear();
+        element.click();
+        element.sendKeys(Keys.chord(Keys.COMMAND, "a"));
+        element.sendKeys(Keys.BACK_SPACE);
+
+        wait.until(d -> "".equals(element.getDomProperty("value")));
 
         element.sendKeys(text);
+
+        wait.until(d -> text.equals(element.getDomProperty("value")));
     }
+
 
     protected void selectByVisibleText(
             WebElement element, String value) {

@@ -103,4 +103,10 @@ public class RegisterUserSteps extends Base {
         System.out.println(
                 "Registered user email: " + email);
     }
+
+    @When("I click on the Login Here link")
+    public void i_click_on_the_login_here_link() {
+
+        registerPage.clickLoginHereLink();
+    }
 }

@@ -15,9 +15,8 @@ Feature: Register a new user and assign Admin role
     Then I should be registered successfully
 
     #Reuse existing admin login
-  @AdminLogin
-  Scenario: Login as Admin
-    And I enter the username
-    And I enter the password
+   # When I click on the Login Here link
+    And I enter the admin username
+    And I enter the admin password
     When I click on the submit button
     Then I should be logged in successfully

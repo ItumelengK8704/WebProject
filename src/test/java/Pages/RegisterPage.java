@@ -44,6 +44,9 @@ public class RegisterPage extends BasePage {
     @FindBy(id = "register-submit")
     WebElement createAccountButton;
 
+    @FindBy(xpath = "//button[@id='login-toggle']")
+    private WebElement loginHereLink;
+
 
 
     public void clickLoginButton() {
@@ -87,5 +90,15 @@ public class RegisterPage extends BasePage {
 
     public void verifyRegistrationSuccess() {
         verifyAlertContains("successfully");
+    }
+
+    public String acceptRegistrationAlert() {
+
+        return acceptAlert();
+    }
+
+    public void clickLoginHereLink() {
+
+        click(loginHereLink);
     }
 }
