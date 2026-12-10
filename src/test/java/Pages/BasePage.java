@@ -74,7 +74,12 @@ public class BasePage {
         wait.until(ExpectedConditions.elementToBeClickable(element));
 
         element.click();
-        element.sendKeys(Keys.chord(Keys.COMMAND, "a"));
+
+        Keys selectAllKey = System.getProperty("os.name")
+                .toLowerCase().contains("mac")
+                ? Keys.COMMAND : Keys.CONTROL;
+
+        element.sendKeys(Keys.chord(selectAllKey, "a"));
         element.sendKeys(Keys.BACK_SPACE);
 
         wait.until(d -> "".equals(element.getDomProperty("value")));

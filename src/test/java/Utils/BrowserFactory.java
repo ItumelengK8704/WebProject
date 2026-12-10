@@ -1,6 +1,6 @@
-
 package Utils;
 
+import org.openqa.selenium.Dimension;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -14,24 +14,23 @@ public class BrowserFactory {
 
         WebDriver driver;
 
-        ChromeOptions options = new ChromeOptions();
+        boolean isGitHubActions = "true".equalsIgnoreCase(
+                System.getenv("GITHUB_ACTIONS"));
 
+        ChromeOptions chromeOptions = new ChromeOptions();
 
-        if ("true".equalsIgnoreCase(System.getenv("GITHUB_ACTIONS"))) {
+        if (isGitHubActions) {
 
-            options.addArguments("--headless=new");
-            options.addArguments("--no-sandbox");
-            options.addArguments("--disable-dev-shm-usage");
-            options.addArguments("--window-size=1920,1080");
+            chromeOptions.addArguments("--headless=new");
+            chromeOptions.addArguments("--no-sandbox");
+            chromeOptions.addArguments("--disable-dev-shm-usage");
+            chromeOptions.addArguments("--window-size=1920,1080");
         }
-
-        driver = new ChromeDriver(options);
-
 
         switch (browserChoice.toLowerCase()) {
 
             case "chrome":
-                driver = new ChromeDriver(options);
+                driver = new ChromeDriver(chromeOptions);
                 break;
 
             case "firefox":
@@ -49,19 +48,24 @@ public class BrowserFactory {
 
         try {
 
-            driver.manage().window().maximize();
+            if (isGitHubActions) {
+                driver.manage().window().setSize(
+                        new Dimension(1920, 1080));
+            } else {
+                driver.manage().window().maximize();
+            }
 
             driver.get(url);
+
+            System.out.println("Browser window size: "
+                    + driver.manage().window().getSize());
 
             return driver;
 
         } catch (RuntimeException e) {
 
             driver.quit();
-
             throw e;
         }
     }
-
-
 }
