@@ -10,12 +10,26 @@ public class GenerateTestData {
 
     public String generateFirstName() {
 
-        return faker.name().firstName();
+        String firstName;
+
+        do {
+            firstName = faker.name().firstName()
+                    .replaceAll("[^a-zA-Z]", "");
+        } while (firstName.length() < 2);
+
+        return firstName;
     }
 
     public String generateLastName() {
 
-        return faker.name().lastName();
+        String lastName;
+
+        do {
+            lastName = faker.name().lastName()
+                    .replaceAll("[^a-zA-Z]", "");
+        } while (lastName.length() < 2);
+
+        return lastName;
     }
 
     public String generateEmail(String firstName, String lastName) {
