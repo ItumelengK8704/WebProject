@@ -101,4 +101,11 @@ public class RegisterPage extends BasePage {
 
         click(loginHereLink);
     }
+    public void verifyLogoutSuccess() {
+
+        WebDriverWait wait =
+                new WebDriverWait(driver, Duration.ofSeconds(15));
+
+        wait.until(ExpectedConditions.visibilityOf(loginButton));
+    }
 }

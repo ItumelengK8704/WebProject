@@ -26,6 +26,12 @@ public class UserManagementPage extends BasePage {
     @FindBy(xpath = "//input[contains(@placeholder,'Search users')]")
     private WebElement searchField;
 
+    @FindBy(xpath = "//select[option[contains(text(),'\uD83D\uDC51 Admin')]]")
+    private WebElement roleDropdown;
+
+    @FindBy(xpath = "//button[contains(text(),'Back to Website')]")
+    private WebElement backToWebsite;
+
     // Actions
 
     public void clickUsersTab() {
@@ -75,4 +81,15 @@ public class UserManagementPage extends BasePage {
 
         acceptAlert();
     }
+
+    public void selectAdminRole() {
+
+        selectByValue(roleDropdown, "admin");
+    }
+
+    public void clickBackToWebsite() {
+
+        click(backToWebsite);
+    }
+
 }

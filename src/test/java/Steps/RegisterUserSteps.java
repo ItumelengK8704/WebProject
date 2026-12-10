@@ -20,8 +20,9 @@ public class RegisterUserSteps extends Base {
     private String firstName;
     private String lastName;
     private String email;
-    private String password;
+
     private static String registeredEmail;
+    private static String registeredPassword;
 
     @Given("I am on the home page")
     public void i_am_on_the_home_page() {
@@ -73,15 +74,15 @@ public class RegisterUserSteps extends Base {
     @Given("i enter the password")
     public void i_enter_the_password() {
 
-        password = testData.generatePassword();
+        registeredPassword = testData.generatePassword();
 
-        registerPage.enterPassword(password);
+        registerPage.enterPassword(registeredPassword);
     }
 
     @Given("i enter the confirm password")
     public void i_enter_the_confirm_password() {
 
-        registerPage.enterConfirmPassword(password);
+        registerPage.enterConfirmPassword(registeredPassword);
     }
 
     @Given("I select Do Not Use from the group dropdown")
@@ -113,5 +114,10 @@ public class RegisterUserSteps extends Base {
     }
     public static String getRegisteredEmail() {
         return registeredEmail;
+    }
+
+    public static String getRegisteredPassword() {
+
+        return registeredPassword;
     }
 }

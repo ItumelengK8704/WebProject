@@ -25,6 +25,9 @@ public class DashBoardPage extends BasePage {
     @FindBy(xpath = "//span[text()='Admin Panel']")
     private WebElement adminPanel;
 
+    @FindBy(xpath = "//span[normalize-space()='Logout']")
+    private WebElement logoutButton;
+
     // Actions
 
     public void clickMenu() {
@@ -44,5 +47,10 @@ public class DashBoardPage extends BasePage {
 
         wait.until(
                 ExpectedConditions.visibilityOf(menuButton));
+    }
+
+    public void clickLogout() {
+
+        click(logoutButton);
     }
 }

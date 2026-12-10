@@ -4,7 +4,7 @@ package Steps;
 import Pages.DashBoardPage;
 import Pages.UserManagementPage;
 
-import io.cucumber.java.en.When;
+import io.cucumber.java.en.*;
 import io.cucumber.java.en.Then;
 
 
@@ -66,10 +66,25 @@ public class UserManagementSteps extends Base {
         userManagementPage.confirmUserActivation();
     }
 
-    @Then("The user should be activated")
+    @And("The user should be activated")
     public void the_user_should_be_activated() {
 
         String email = RegisterUserSteps.getRegisteredEmail();
 
+    }
+
+    @And("I select Admin from the role dropdown")
+    public void i_select_admin_from_the_role_dropdown() {
+
+        userManagementPage.selectAdminRole();
+    }
+    @When("the user should be assigned the Admin role successfully")
+    public void the_user_should_be_assigned_the_admin_role_successfully() {
+        userManagementPage.clickOkOnPopup();
+    }
+    @When("I select back to website")
+    public void i_select_back_to_website() {
+
+        userManagementPage.clickBackToWebsite();
     }
 }

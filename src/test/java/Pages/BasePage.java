@@ -106,4 +106,16 @@ public class BasePage {
         select.selectByVisibleText(value);
     }
 
+    protected void selectByValue(WebElement element, String value) {
+
+        WebDriverWait wait = new WebDriverWait(
+                driver, Duration.ofSeconds(15));
+
+        wait.until(ExpectedConditions.elementToBeClickable(element));
+
+        Select select = new Select(element);
+
+        select.selectByValue(value);
+    }
+
 }

@@ -3,6 +3,7 @@ package Steps;
 
 import Pages.LoginPage;
 import Pages.DashBoardPage;
+import Pages.RegisterPage;
 import Utils.ConfigReader;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
@@ -32,10 +33,6 @@ public class LoginSteps extends Base {
     @When("I click on the submit button")
     public void i_click_on_the_submit_button() {
 
-        loginPage.verifyLoginCredentials(
-                ConfigReader.get("adminUsername"),
-                ConfigReader.get("adminPassword"));
-
         loginPage.clickSubmitButton();
     }
 
@@ -45,5 +42,42 @@ public class LoginSteps extends Base {
         dashBoardPage = new DashBoardPage(getDriver());
 
         dashBoardPage.verifyLoginSuccess();
+    }
+
+    @When("I select menu option")
+    public void i_select_menu_option() {
+
+        dashBoardPage = new DashBoardPage(getDriver());
+
+        dashBoardPage.clickMenu();
+    }
+
+    @When("i select logout")
+    public void i_select_logout() {
+
+        dashBoardPage.clickLogout();
+    }
+
+    @Then("I should be logged out successfully")
+    public void i_should_be_logged_out_successfully() {
+
+        RegisterPage registerPage = new RegisterPage(getDriver());
+
+        registerPage.verifyLogoutSuccess();
+    }
+
+    @Given("I enter the username")
+    public void i_enter_the_username() {
+
+        loginPage = new LoginPage(getDriver());
+
+        loginPage.enterUsername(
+                RegisterUserSteps.getRegisteredEmail());
+    }
+    @Given("I enter the password")
+    public void i_enter_the_password() {
+
+        loginPage.enterPassword(
+                RegisterUserSteps.getRegisteredPassword());
     }
 }

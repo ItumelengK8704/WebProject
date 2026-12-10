@@ -28,3 +28,24 @@ Feature: Register a new user and assign Admin role
     And  I click the inactive button to activate the user
     And  I click OK on the pop up
     Then The user should be activated
+
+     # Assign Admin role
+    When I click OK on the pop up
+    And I select Admin from the role dropdown
+    And I click OK on the pop up
+    Then the user should be assigned the Admin role successfully
+
+      # Logout existing admin
+    And  I select back to website
+    And I select menu option
+    When i select logout
+    And I click OK on the pop up
+    Then I should be logged out successfully
+
+     # Login using generated credentials
+    Given I am on the home page
+    And I click on the login button
+    And I enter the username
+    And I enter the password
+    When I click on the submit button
+    Then I should be logged in successfully
