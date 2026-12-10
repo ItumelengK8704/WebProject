@@ -1,0 +1,552 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title></title>
+<link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@b00a2d0486596e73dd7326beacf352c639623a0e/commons/img/logo.png">
+<link rel="shortcut icon" href="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@b00a2d0486596e73dd7326beacf352c639623a0e/commons/img/logo.png">
+<link href="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@ce8b10435bcbae260c334c0d0c6b61d2c19b6168/spark/css/spark-style.css" rel="stylesheet" />
+<link href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@7cc78ce/spark/js/jsontree.js"></script>
+<style type="text/css"></style></head><body class="spa bdd-report standard">
+  <div class="app">
+    <div class="layout">
+<div class="header navbar">
+<div class="vheader">
+<div class="nav-logo">
+<a href="#">
+<div class="logo" style="background-image: url('https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@b00a2d0486596e73dd7326beacf352c639623a0e/commons/img/logo.png')"></div>
+</a>
+</div>
+<ul class="nav-left">
+<li class="search-box">
+<a class="search-toggle" href="#">
+<i class="search-icon fa fa-search"></i>
+<i class="search-icon-close fa fa-close"></i>
+</a>
+</li>
+<li class="search-input"><input id="search-tests" class="form-control" type="text" placeholder="Search..."></li>
+</ul>
+<ul class="nav-right">
+<li class="m-r-10">
+<a href="#"><span class="badge badge-primary"></span></a>
+</li>
+<li class="m-r-10">
+<a href="#"><span class="badge badge-primary">Dec 10, 2026 02:03:03 PM</span></a>
+</li>
+</ul>
+</div>
+</div><div class="side-nav">
+<div class="side-nav-inner">
+<ul class="side-nav-menu">
+<li class="nav-item dropdown" onclick="toggleView('test-view')">
+<a id="nav-test" class="dropdown-toggle" href="#">
+<span class="ico"><i class="fa fa-list"></i></span>
+</a>
+</li>
+<li class="nav-item dropdown" onclick="toggleView('exception-view')">
+<a id="nav-exception" class="dropdown-toggle" href="#">
+<span class="ico"><i class="fa fa-bug"></i></span>
+</a>
+</li>
+<li class="nav-item dropdown" onclick="toggleView('dashboard-view')">
+<a id="nav-dashboard" class="dropdown-toggle" href="#">
+<span class="ico"><i class="fa fa-bar-chart"></i></span>
+</a>
+</li>
+</ul>
+</div>
+</div>      <div class="vcontainer">
+        <div class="main-content">
+<div class="test-wrapper row view test-view">
+  <div class="test-list">
+    <div class="test-list-tools">
+<ul class="tools pull-left">
+<li><a href="#"><span class="font-size-14">Tests</span></a></li>
+</ul>
+<ul class="tools text-right">
+<li class="dropdown">
+<a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-exclamation-circle"></i></a>
+<ul id="status-toggle" class="dropdown-menu dropdown-md p-v-0">
+<a class="dropdown-item" status="fail" href="#"><span>Fail</span><span class="status danger"></span></a>
+<div class="dropdown-divider"></div>
+<a status="clear" class="dropdown-item" href="#"><span>Clear</span><span class="pull-right"><i class="fa fa-close"></i></span></a>
+</ul>
+</li>
+</ul>
+</div>    <div class="test-list-wrapper scrollable">
+      <ul class="test-list-item">
+        <li class="test-item"  status="fail" test-id="1"
+          author=""
+          tag=""
+          device="">
+          <div class="test-detail">
+            <p class="name">Register a new user and assign Admin role</p>
+            <p class="text-sm">
+              <span>2:03:03 PM</span> / <span>00:00:04:333</span>
+              <span class="badge fail-bg log float-right">Fail</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-fail">Register a new user and assign Admin role</h5>
+<span class='badge badge-success'>12.10.2026 2:03:03 PM</span>
+<span class='badge badge-danger'>12.10.2026 2:03:07 PM</span>
+<span class='badge badge-default'>00:00:04:333</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=1</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-10 m-l-5"></div>
+</div>
+</div>
+<div class="accordion mt-4">
+  <div class="card">
+    <div class="card-header" role="tab">
+      <div class="card-title">
+        <div class="node" id="2"><span class="badge log fail-bg mr-2">Fail</span>Register a new user and verify admin access</div>
+          <div class="status-avatar float-right mr-4">
+            <i class="fa fa-paperclip"></i>
+          </div>
+      </div>
+    </div>
+        <div class="">
+          <div class="card-body">
+              <div class="step pass-bg" title="Steps.RegisterUserSteps.i_am_on_the_home_page()">
+                <span>Given I am on the home page</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="Steps.RegisterUserSteps.i_click_on_the_login_button()">
+                <span>And I click on the login button</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="Steps.RegisterUserSteps.i_click_on_sign_up_here_link()">
+                <span>And i click on sign up here link</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="Steps.RegisterUserSteps.i_enter_a_the_first_name()">
+                <span>And i enter a the first name</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="Steps.RegisterUserSteps.i_enter_the_last_name()">
+                <span>And i enter the last name</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="Steps.RegisterUserSteps.i_enter_a_the_email()">
+                <span>And i enter a the email</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="Steps.RegisterUserSteps.i_enter_the_password()">
+                <span>And i enter the password</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="Steps.RegisterUserSteps.i_enter_the_confirm_password()">
+                <span>And i enter the confirm password</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="Steps.RegisterUserSteps.i_select_from_the_group_dropdown()">
+                <span>And I select Do Not Use from the group dropdown</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="Steps.RegisterUserSteps.i_click_on_the_create_account_button()">
+                <span>When I click on the Create Account button</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="Steps.RegisterUserSteps.i_should_be_registered_successfully()">
+                <span>Then I should be registered successfully</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="Steps.LoginSteps.i_enter_the_admin_username()">
+                <span>And I enter the admin username</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="Steps.LoginSteps.i_enter_the_admin_password()">
+                <span>And I enter the admin password</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="Steps.LoginSteps.i_click_on_the_submit_button()">
+                <span>When I click on the submit button</span>
+      <div>
+      </div>
+              </div>
+              <div class="step fail-bg" title="Steps.LoginSteps.i_should_be_logged_in_successfully()">
+                <span>Then I should be logged in successfully</span>
+      <div>
+        <textarea disabled class="code-block">org.openqa.selenium.UnhandledAlertException: unexpected alert open: {Alert text : Invalid email or password}
+  (Session info: chrome=158.0.8127.108): Invalid email or password
+Build info: version: '4.54.0', revision: 'f37502c'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.5.2', java.version: '26.0.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [68ebea7725654bf95a1bb4f3cd45bbd3, findElement {value=//span[text()='Menu'], using=xpath}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.108, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: /var/folders/qj/sq1kt41146v...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:50123}, goog:processID: 26195, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: mac, proxy: Proxy(), se:cdp: ws://localhost:50123/devtoo..., se:cdpVersion: 158.0.8127.108, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Macintosh; Int..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 68ebea7725654bf95a1bb4f3cd45bbd3
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:135)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:48)
+	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:253)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:217)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:175)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:705)
+	at org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:173)
+	at org.openqa.selenium.remote.ElementLocation.findElement(ElementLocation.java:60)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:458)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:452)
+	at org.openqa.selenium.support.pagefactory.DefaultElementLocator.findElement(DefaultElementLocator.java:69)
+	at org.openqa.selenium.support.pagefactory.internal.LocatingElementHandler.invoke(LocatingElementHandler.java:38)
+	at jdk.proxy2/jdk.proxy2.$Proxy40.isDisplayed(Unknown Source)
+	at org.openqa.selenium.support.ui.ExpectedConditions.elementIfVisible(ExpectedConditions.java:365)
+	at org.openqa.selenium.support.ui.ExpectedConditions$10.apply(ExpectedConditions.java:351)
+	at org.openqa.selenium.support.ui.ExpectedConditions$10.apply(ExpectedConditions.java:348)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:210)
+	at Pages.DashBoardPage.verifyLoginSuccess(DashBoardPage.java:48)
+	at Steps.LoginSteps.i_should_be_logged_in_successfully(LoginSteps.java:44)
+	at ✽.I should be logged in successfully(classpath:Features/RegisterUserAndAssignAdminRole.feature:21)
+</textarea>
+      
+      </div>
+              </div>
+              <div class="step skip-bg" title="Steps.UserManagementSteps.i_click_on_the_menu()">
+                <span>When I click on the Menu</span>
+      <div>Step skipped
+      </div>
+              </div>
+              <div class="step skip-bg" title="Steps.UserManagementSteps.i_click_on_the_admin_panel()">
+                <span>And I click on the Admin Panel</span>
+      <div>Step skipped
+      </div>
+              </div>
+              <div class="step skip-bg" title="Steps.UserManagementSteps.i_click_on_the_users_tab()">
+                <span>And I click on the Users tab</span>
+      <div>Step skipped
+      </div>
+              </div>
+              <div class="step skip-bg" title="Steps.UserManagementSteps.i_search_for_the_newly_registered_user_by_email()">
+                <span>And I search for the newly registered user by email</span>
+      <div>Step skipped
+      </div>
+              </div>
+              <div class="step skip-bg" title="Steps.UserManagementSteps.i_click_the_inactive_button_to_activate_the_user()">
+                <span>And I click the inactive button to activate the user</span>
+      <div>Step skipped
+      </div>
+              </div>
+              <div class="step skip-bg" title="Steps.UserManagementSteps.i_click_ok_on_the_pop_up()">
+                <span>And I click OK on the pop up</span>
+      <div>Step skipped
+      </div>
+              </div>
+              <div class="step skip-bg" title="Steps.UserManagementSteps.the_user_should_be_activated()">
+                <span>Then The user should be activated</span>
+      <div>Step skipped
+      </div>
+              </div>
+              <div class="step skip-bg" title="Steps.UserManagementSteps.i_click_ok_on_the_pop_up()">
+                <span>When I click OK on the pop up</span>
+      <div>Step skipped
+      </div>
+              </div>
+              <div class="step skip-bg" title="Steps.UserManagementSteps.i_select_admin_from_the_role_dropdown()">
+                <span>And I select Admin from the role dropdown</span>
+      <div>Step skipped
+      </div>
+              </div>
+              <div class="step skip-bg" title="Steps.UserManagementSteps.i_click_ok_on_the_pop_up()">
+                <span>And I click OK on the pop up</span>
+      <div>Step skipped
+      </div>
+              </div>
+              <div class="step skip-bg" title="Steps.UserManagementSteps.the_user_should_be_assigned_the_admin_role_successfully()">
+                <span>Then the user should be assigned the Admin role successfully</span>
+      <div>Step skipped
+      </div>
+              </div>
+              <div class="step skip-bg" title="Steps.UserManagementSteps.i_select_back_to_website()">
+                <span>And I select back to website</span>
+      <div>Step skipped
+      </div>
+              </div>
+              <div class="step skip-bg" title="Steps.LoginSteps.i_select_menu_option()">
+                <span>And I select menu option</span>
+      <div>Step skipped
+      </div>
+              </div>
+              <div class="step skip-bg" title="Steps.LoginSteps.i_select_logout()">
+                <span>When i select logout</span>
+      <div>Step skipped
+      </div>
+              </div>
+              <div class="step skip-bg" title="Steps.UserManagementSteps.i_click_ok_on_the_pop_up()">
+                <span>And I click OK on the pop up</span>
+      <div>Step skipped
+      </div>
+              </div>
+              <div class="step skip-bg" title="Steps.LoginSteps.i_should_be_logged_out_successfully()">
+                <span>Then I should be logged out successfully</span>
+      <div>Step skipped
+      </div>
+              </div>
+              <div class="step skip-bg" title="Steps.RegisterUserSteps.i_am_on_the_home_page()">
+                <span>Given I am on the home page</span>
+      <div>Step skipped
+      </div>
+              </div>
+              <div class="step skip-bg" title="Steps.RegisterUserSteps.i_click_on_the_login_button()">
+                <span>And I click on the login button</span>
+      <div>Step skipped
+      </div>
+              </div>
+              <div class="step skip-bg" title="Steps.LoginSteps.i_enter_the_username()">
+                <span>And I enter the username</span>
+      <div>Step skipped
+      </div>
+              </div>
+              <div class="step skip-bg" title="Steps.LoginSteps.i_enter_the_password()">
+                <span>And I enter the password</span>
+      <div>Step skipped
+      </div>
+              </div>
+              <div class="step skip-bg" title="Steps.LoginSteps.i_click_on_the_submit_button()">
+                <span>When I click on the submit button</span>
+      <div>Step skipped
+      </div>
+              </div>
+              <div class="step skip-bg" title="Steps.LoginSteps.i_should_be_logged_in_successfully()">
+                <span>Then I should be logged in successfully</span>
+      <div>Step skipped
+      </div>
+              </div>
+              <div class="step pass-bg" title="AFTER">
+                <span>Steps.Hooks.tearDown(io.cucumber.java.Scenario)</span>
+      <div>Failed Scenario
+          <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../Screenshots/embedded1.png' src="../Screenshots/embedded1.png">
+  
+    
+
+    </div></div>
+</div>
+      <div>
+      </div>
+              </div>
+          </div>
+        </div>
+  </div>
+</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+<div class="test-content scrollable">
+<div class="test-content-tools">
+<ul><li><a class="back-to-test" href="#"><i class="fa fa-arrow-left"></i></a></li></ul>
+</div>
+<div class="test-content-detail"><div class="detail-body"></div></div>
+</div></div>
+<div class="test-wrapper row view exception-view attributes-view">
+<div class="test-list">
+<div class="test-list-tools">
+<ul class="tools pull-left"><li><a href=""><span class="font-size-14">Exception</span></a></li></ul>
+<ul class="tools text-right"><li><a href="#"><span class="badge badge-primary">1</span></a></li></ul>
+</div>
+<div class="test-list-wrapper scrollable">
+<ul class="test-list-item">
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log badge-danger'>1</span>
+</span>
+<p class="name">org.openqa.selenium.UnhandledAlertException</p>
+<p class="duration text-sm">1 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>org.openqa.selenium.UnhandledAlertException</h4>
+<span status="fail" class='badge log badge-danger'>1 failed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>14:03:06 PM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='18'>Then I should be logged in successfully</a>
+<div class="">
+<span class="badge badge-default">Register a new user and assign Admin role.Register a new user and verify admin access.Then I should be logged in successfully</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div class="test-content scrollable">
+<div class="test-content-detail">
+<div class="detail-body"></div>
+</div>
+</div>
+</div><div class="container-fluid p-4 view dashboard-view">
+<div class="row">
+<div class="col-md-3">
+<div class="card"><div class="card-body">
+<p class="m-b-0">Started</p>
+<h3>Dec 10, 2026 02:03:03 PM</h3>
+</div></div>
+</div>
+<div class="col-md-3">
+<div class="card"><div class="card-body">
+<p class="m-b-0">Ended</p>
+<h3>Dec 10, 2026 02:03:07 PM</h3>
+</div></div>
+</div>
+<div class="col-md-3">
+<div class="card"><div class="card-body">
+<p class="m-b-0 text-pass">Features Passed</p>
+<h3>0</h3>
+</div></div>
+</div>
+<div class="col-md-3">
+<div class="card"><div class="card-body">
+<p class="m-b-0 text-fail">Features Failed</p>
+<h3>1</h3>
+</div></div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-4">
+<div class="card">
+<div class="card-header">
+<h6 class="card-title">Features</h6>
+</div>
+<div class="card-body">
+<div class="">
+<canvas id='parent-analysis' width='115' height='90'></canvas>
+</div>
+</div>
+<div class="card-footer">
+<div><small data-tooltip='0%'>
+<b>0</b> features passed
+</small>
+</div>
+<div>
+<small data-tooltip='100%'><b>1</b> features failed,
+<b>0</b> skipped, <b data-tooltip='0%'>0</b> others
+</small>
+</div>
+</div>
+</div>
+</div>
+<div class="col-md-4">
+<div class="card">
+<div class="card-header">
+<h6 class="card-title">Scenarios</h6>
+</div>
+<div class="card-body">
+<div class="">
+<canvas id='child-analysis' width='115' height='90'></canvas>
+</div>
+</div>
+<div class="card-footer">
+<div><small data-tooltip='0%'><b>0</b> scenarios passed</small></div>
+<div>
+<small data-tooltip='100%'><b>1</b> scenarios failed,
+<b>0</b> skipped, <b data-tooltip='%'>0</b> others
+</small>
+</div>
+</div>
+</div>
+</div>
+<div class="col-md-4">
+<div class="card">
+<div class="card-header">
+<h6 class="card-title">Steps</h6>
+</div>
+<div class="card-body">
+<div class="">
+<canvas id='grandchild-analysis' width='115' height='90'></canvas>
+</div>
+</div>
+<div class="card-footer">
+<div><small data-tooltip='39%'><b>15</b> steps passed</small></div>
+<div>
+<small data-tooltip='2%'><b>1</b> steps failed,
+<b>22</b> skipped, <b data-tooltip='%'>0</b> others
+</small>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row"><div class="col-md-12">
+<div class="card"><div class="card-header"><p>Timeline</p></div>
+<div class="card-body pt-0"><div>
+<canvas id="timeline" height="120"></canvas>
+</div></div>
+</div>
+</div></div>
+<script>
+var timeline = {
+"Register a new user and assign Admin role":4.333
+};
+</script>
+<div class="row">
+</div>
+</div>
+<script>
+var statusGroup = {
+parentCount: 5,
+passParent: 0,
+failParent: 1,
+warningParent: 0,
+skipParent: 0,
+childCount: 5,
+passChild: 0,
+failChild: 1,
+warningChild: 0,
+skipChild: 0,
+infoChild: 0,
+grandChildCount: 5,
+passGrandChild: 15,
+failGrandChild: 1,
+warningGrandChild: 0,
+skipGrandChild: 22,
+infoGrandChild: 0,
+eventsCount: 5,
+};
+</script>        </div>
+      </div>
+    </div>
+  </div>
+<script src="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@c05cd28cde1617b9d0c05a831daff6cb97fd9fd5/spark/js/spark-script.js"></script>
+<script type="text/javascript"></script></body>
+</html>

@@ -1,4 +1,3 @@
-
 package Runner;
 
 import org.junit.platform.suite.api.*;
@@ -16,7 +15,9 @@ import static io.cucumber.core.options.Constants.*;
 
 @ConfigurationParameter(
         key = PLUGIN_PROPERTY_NAME,
-        value = "pretty, html:target/cucumber-report.html"
+        value = "pretty, " +
+                "html:target/cucumber-report.html, " +
+                "com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter:"
 )
 
 @ConfigurationParameter(
