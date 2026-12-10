@@ -14,12 +14,24 @@ public class BrowserFactory {
 
         WebDriver driver;
 
-        ChromeOptions chromeOptions = new ChromeOptions();
+        ChromeOptions options = new ChromeOptions();
+
+
+        if ("true".equalsIgnoreCase(System.getenv("GITHUB_ACTIONS"))) {
+
+            options.addArguments("--headless=new");
+            options.addArguments("--no-sandbox");
+            options.addArguments("--disable-dev-shm-usage");
+            options.addArguments("--window-size=1920,1080");
+        }
+
+        driver = new ChromeDriver(options);
+
 
         switch (browserChoice.toLowerCase()) {
 
             case "chrome":
-                driver = new ChromeDriver(chromeOptions);
+                driver = new ChromeDriver(options);
                 break;
 
             case "firefox":
@@ -50,4 +62,6 @@ public class BrowserFactory {
             throw e;
         }
     }
+
+
 }
